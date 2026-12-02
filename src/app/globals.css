@@ -2,25 +2,81 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0d1e17;
+
+  /* Forest Green Palette */
+  --forest-950: #06160f;
+  --forest-900: #0c2b1e;
+  --forest-800: #12402d;
+  --forest-700: #18593f;
+  --forest-600: #207352;
+  --forest-500: #288f66;
+  --forest-200: #c1e7d4;
+  --forest-100: #e2f4ec;
+  --forest-50: #f0f9f4;
+
+  /* Luxury Gold Accents */
+  --gold-600: #b58d44;
+  --gold-500: #c5a059;
+  --gold-400: #d8b776;
+  --gold-300: #e7ce9b;
+  --gold-100: #fbf5e7;
+  --gold-50: #fdfaf3;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f9f4;
+}
+::-webkit-scrollbar-thumb {
+  background: #207352;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #12402d;
+}
+
+/* Glassmorphism helpers */
+.glass-nav {
+  background: rgba(12, 43, 30, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(216, 183, 118, 0.22);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(18, 64, 45, 0.08);
+}
+
+.glass-card-dark {
+  background: rgba(12, 43, 30, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.35);
+}
+
+.forest-glow {
+  box-shadow: 0 10px 30px rgba(12, 43, 30, 0.25);
 }
