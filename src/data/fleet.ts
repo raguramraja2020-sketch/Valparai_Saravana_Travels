@@ -1,77 +1,144 @@
 import { Vehicle } from "@/types";
 
 /**
- * Representative vehicle categories for cab enquiry.
- * Note: Images below are genuine photographs of representative vehicle models
- * until the owner's actual vehicle photographs are provided.
+ * Representative vehicle categories and models for travel enquiry.
+ * Note: Images below are genuine bright-colored photographs of representative models.
+ * Availability, exact models, and seating are confirmed directly with SARAVANA TRAVELS on enquiry.
  */
 export const fleetVehicles: Vehicle[] = [
+  // HATCHBACK
   {
-    id: "sedan-dzire",
-    name: "Maruti Suzuki Dzire (Sedan)",
-    subtitle: "Comfortable compact sedan with driver for couples, small families, and point-to-point cab travel.",
-    type: "Sedan",
-    capacity: "4 Passengers + Driver",
-    luggage: "Standard Sedan Boot Space",
-    acType: "Air Conditioned",
-    image: "/images/car-dzire-real.jpg",
+    id: "hatchback-swift",
+    name: "Maruti Suzuki Swift",
+    subtitle: "Compact, agile hatchback with driver, well-suited for solo travelers, couples, and short local trips.",
+    type: "Hatchback",
+    image: "/images/car-swift-white.jpg",
     isRepresentativePhoto: true,
     features: [
-      "Chauffeur-driven cab",
-      "Suitable for local sightseeing & transfers",
-      "Comfortable seating for up to 4 guests",
+      "Compact city & hill road driving",
+      "Chauffeur-driven cab enquiry",
+      "Confirm seating & availability on WhatsApp",
     ],
-    recommendedFor: "Couples & small families (up to 4 passengers)",
+    recommendedFor: "Couples & small families",
+  },
+
+  // SEDAN
+  {
+    id: "sedan-dzire",
+    name: "Maruti Suzuki Dzire",
+    subtitle: "Comfortable compact sedan with driver for local sightseeing, airport transfers, and outstation rides.",
+    type: "Sedan",
+    image: "/images/car-dzire-white.jpg",
+    isRepresentativePhoto: true,
+    features: [
+      "Comfortable sedan seating & boot space",
+      "Ideal for sightseeing & transfers",
+      "Confirm seating & availability on WhatsApp",
+    ],
+    recommendedFor: "Couples & small families",
+  },
+  {
+    id: "sedan-amaze",
+    name: "Honda Amaze",
+    subtitle: "Smooth and refined sedan option for relaxed outstation trips, station pickups, and hill travel.",
+    type: "Sedan",
+    image: "/images/car-amaze-white.jpg",
+    isRepresentativePhoto: true,
+    features: [
+      "Spacious rear cabin comfort",
+      "Suitable for local & outstation travel",
+      "Confirm seating & availability on WhatsApp",
+    ],
+    recommendedFor: "Families & business travelers",
+  },
+  {
+    id: "sedan-aura",
+    name: "Hyundai Aura",
+    subtitle: "Modern, comfortable sedan choice for point-to-point cab rides and Valparai sightseeing enquiries.",
+    type: "Sedan",
+    image: "/images/car-aura-white.png",
+    isRepresentativePhoto: true,
+    features: [
+      "Comfortable ride quality",
+      "Chauffeur-driven cab enquiry",
+      "Confirm seating & availability on WhatsApp",
+    ],
+    recommendedFor: "Couples & small families",
+  },
+
+  // SUV / MUV
+  {
+    id: "suv-ertiga",
+    name: "Maruti Suzuki Ertiga",
+    subtitle: "Practical family MUV option offering extra legroom and flexible space for hill-station family trips.",
+    type: "SUV / MUV",
+    image: "/images/car-ertiga-white.jpg",
+    isRepresentativePhoto: true,
+    features: [
+      "Spacious family MUV category",
+      "Suitable for family & sightseeing trips",
+      "Confirm seating & availability on WhatsApp",
+    ],
+    recommendedFor: "Families & small groups",
   },
   {
     id: "suv-innova",
-    name: "Toyota Innova (SUV / MUV)",
-    subtitle: "Spacious family vehicle with driver, well-suited for hill roads, luggage, and comfortable group travel.",
-    type: "SUV",
-    capacity: "6 to 7 Passengers + Driver",
-    luggage: "Ample Family Luggage Space",
-    acType: "Air Conditioned",
+    name: "Toyota Innova",
+    subtitle: "Trusted family MUV with spacious seating and luggage room for comfortable Valparai hill journeys.",
+    type: "SUV / MUV",
     image: "/images/car-innova-real.jpg",
     isRepresentativePhoto: true,
     features: [
-      "Chauffeur-driven cab",
-      "Spacious legroom for family trips",
-      "Ideal for Valparai sightseeing & outstation travel",
+      "Comfortable multi-row seating",
+      "Well-suited for hill roads & luggage",
+      "Confirm seating & availability on WhatsApp",
     ],
-    recommendedFor: "Families & small groups (5 to 7 passengers)",
+    recommendedFor: "Families & group travel",
   },
   {
-    id: "mpv-innova-crysta",
-    name: "Toyota Innova Crysta (MPV)",
-    subtitle: "Premium chauffeur-driven MPV offering extra cabin comfort for longer hill journeys and family holidays.",
-    type: "Luxury MPV",
-    capacity: "6 to 7 Passengers + Driver",
-    luggage: "Generous Luggage Space",
-    acType: "Air Conditioned",
+    id: "suv-innova-crysta",
+    name: "Toyota Innova Crysta",
+    subtitle: "Spacious, upscale MPV option for longer family tours, airport pickups, and smooth hill travel.",
+    type: "SUV / MUV",
     image: "/images/car-innova-crysta-real.jpg",
     isRepresentativePhoto: true,
     features: [
-      "Chauffeur-driven cab",
-      "Comfortable seating for long-distance travel",
-      "Suitable for family tours & airport transfers",
+      "Extra cabin space & comfort",
+      "Ideal for long-distance & family tours",
+      "Confirm seating & availability on WhatsApp",
     ],
-    recommendedFor: "Families & travelers seeking extra cabin comfort",
+    recommendedFor: "Families seeking extra comfort",
   },
+
+  // LUXURY
   {
-    id: "tempo-traveller",
+    id: "luxury-sedan",
+    name: "Premium & Luxury Cars",
+    subtitle: "Executive and luxury car options arranged on prior enquiry for VIP guests, special occasions, and corporate travel.",
+    type: "Luxury",
+    image: "/images/car-luxury-white.jpg",
+    isRepresentativePhoto: true,
+    features: [
+      "Premium executive travel experience",
+      "Arranged on advance request",
+      "Confirm model & availability on WhatsApp",
+    ],
+    recommendedFor: "VIPs, corporate guests & special trips",
+  },
+
+  // TRAVELLER
+  {
+    id: "traveller-tempo",
     name: "Force Tempo Traveller",
-    subtitle: "Spacious group travel vehicle with driver for large families, friends, and group sightseeing trips.",
-    type: "Group Traveller",
-    capacity: "12+ Passengers + Driver",
-    luggage: "Group Luggage Capacity",
-    acType: "Air Conditioned (On Request)",
+    subtitle: "Spacious group traveller vehicle for large families, friends, and group sightseeing tours around Valparai.",
+    type: "Traveller",
     image: "/images/car-tempo-traveller-real.jpg",
     isRepresentativePhoto: true,
     features: [
       "Chauffeur-driven group vehicle",
-      "Designed for group sightseeing & outings",
-      "Enquire directly for exact seating options",
+      "Built for group tours & family outings",
+      "Confirm exact seating option on WhatsApp",
     ],
-    recommendedFor: "Large families, friends & group outings",
+    recommendedFor: "Large families & group outings",
   },
 ];

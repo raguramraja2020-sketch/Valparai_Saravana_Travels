@@ -17,8 +17,8 @@ export interface Vehicle {
   id: string;
   name: string;
   subtitle: string;
-  type: "Sedan" | "SUV" | "Luxury MPV" | "Group Traveller";
-  capacity: string;
+  type: "Hatchback" | "Sedan" | "SUV / MUV" | "Luxury" | "Traveller";
+  capacity?: string;
   luggage?: string;
   acType?: string;
   image: string;
