@@ -14,7 +14,7 @@ export function FloatingWhatsApp() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`WhatsApp Saravana Travels on ${siteConfig.phoneDisplay}`}
-          className="flex items-center gap-2.5 bg-[#0c2b1e] hover:bg-[#12402d] text-white text-xs font-semibold pl-4 pr-2 py-2 rounded-full shadow-2xl border border-amber-400/40 transition-transform hover:scale-105"
+          className="flex items-center gap-2.5 bg-white hover:bg-[#faf8f3] text-gray-900 text-xs font-bold pl-4 pr-2 py-2 rounded-full shadow-2xl border border-[#c5a059]/60 transition-transform hover:scale-105"
         >
           <span>WhatsApp: {siteConfig.phoneDisplay}</span>
           <span className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-500 text-white shadow-md">
@@ -24,24 +24,24 @@ export function FloatingWhatsApp() {
       </div>
 
       {/* Mobile Bottom Fixed Quick-Contact Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#0c2b1e]/98 backdrop-blur-lg border-t border-emerald-700/60 p-2.5 px-3 shadow-2xl">
+      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-lg border-t border-[#e7dfd0] p-2.5 px-3 shadow-2xl">
         <div className="flex items-center gap-2.5">
           <a
             href={`tel:${siteConfig.phone}`}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-900/90 text-white font-bold text-xs border border-emerald-700/60 active:scale-95 transition-transform"
+            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#faf6ec] text-gray-900 font-bold text-xs border border-[#d8c49a] active:scale-95 transition-transform"
           >
-            <Phone className="w-4 h-4 text-amber-400" />
+            <Phone className="w-4 h-4 text-emerald-700" />
             <span>Call Now</span>
           </a>
 
           <a
-            href={buildWhatsAppLink("Hello Saravana Travels, I would like to enquire about booking a cab in Valparai.")}
+            href={buildWhatsAppLink("Hello Saravana Travels, I would like to enquire about booking a cab.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-[1.4] flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold text-xs shadow-lg shadow-emerald-950/50 active:scale-95 transition-transform"
+            className="flex-[1.4] flex items-center justify-center gap-2 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-bold text-xs shadow-md active:scale-95 transition-transform"
           >
             <MessageCircle className="w-4 h-4 text-white" />
-            <span>WhatsApp Enquiry</span>
+            <span>WhatsApp Now</span>
           </a>
         </div>
       </div>

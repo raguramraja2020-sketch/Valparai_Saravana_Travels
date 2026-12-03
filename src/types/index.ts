@@ -2,14 +2,11 @@ export interface TourPackage {
   id: string;
   title: string;
   tagline: string;
-  duration: string;
+  region?: "valparai" | "hills" | "kerala";
   badge?: string;
-  idealFor: string;
   image: string;
-  highlights: string[];
-  vehicleOptions: string[];
-  includes: string[];
-  itinerarySummary: string[];
+  highlights?: string[];
+  vehicleOptions?: string[];
   popular?: boolean;
 }
 
@@ -17,7 +14,7 @@ export interface Vehicle {
   id: string;
   name: string;
   subtitle: string;
-  type: "Hatchback" | "Sedan" | "SUV / MUV" | "Luxury" | "Traveller";
+  type: "Hatchback" | "Sedan" | "SUV / MUV" | "Luxury Cars" | "Traveller";
   capacity?: string;
   luggage?: string;
   acType?: string;

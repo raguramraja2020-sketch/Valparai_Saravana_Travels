@@ -34,10 +34,10 @@ export function ServicesSection() {
             <span>Our Travel Services</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0c2b1e] tracking-tight mb-4">
-            Cab &amp; Travel Services in Valparai
+            Cab &amp; Travel Services All Over Tamil Nadu
           </h2>
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-            Explore our cab service categories below. Exact availability, routes, and trip quotes are confirmed directly when you enquire.
+            Local rides, outstation trips, airport transfers, and intercity cabs — enquire directly for instant availability and quotes.
           </p>
         </FadeIn>
 
@@ -50,14 +50,14 @@ export function ServicesSection() {
               <FadeIn
                 key={service.id}
                 delay={index * 0.04}
-                className="group bg-[#f9fbf9] hover:bg-white rounded-3xl overflow-hidden border border-emerald-100 hover:border-emerald-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group bg-[#faf8f3] hover:bg-white rounded-3xl overflow-hidden border border-[#e7dfd0] hover:border-[#c5a059] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Service Photograph */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-emerald-950/10">
                     <Image
                       src={service.image}
-                      alt={`${service.title} by Saravana Travels Valparai`}
+                      alt={`${service.title} by Saravana Travels`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -113,24 +113,24 @@ export function ServicesSection() {
         </div>
 
         {/* Custom Travel Enquiry Banner */}
-        <FadeIn className="mt-12 bg-gradient-to-r from-[#0c2b1e] to-[#12402d] rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-amber-400/30">
+        <FadeIn className="mt-12 bg-gradient-to-r from-[#faf6eb] to-[#f2ead6] rounded-3xl p-6 sm:p-8 text-[#0c2b1e] flex flex-col md:flex-row items-center justify-between gap-6 shadow-md border border-[#c5a059]/45">
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-1.5">
-              Need a Custom Pickup or Multi-Day Travel Plan?
+            <h3 className="text-lg sm:text-xl font-bold text-[#0c2b1e] mb-1.5">
+              Need a Custom Pickup or Multi-City Trip in Tamil Nadu?
             </h3>
-            <p className="text-xs sm:text-sm text-emerald-200/85 max-w-2xl">
-              Share your pickup point, destination, and travel dates directly on WhatsApp to check vehicle availability.
+            <p className="text-xs sm:text-sm text-gray-700 max-w-2xl">
+              Share your pickup point, destination, and travel date on WhatsApp for quick availability.
             </p>
           </div>
           <a
             href={buildWhatsAppLink(
-              "Hello Saravana Travels, I have a custom travel enquiry. Please let me know availability."
+              "Hello Saravana Travels, I have a custom travel enquiry in Tamil Nadu. Please let me know availability."
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-gray-950 font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition-transform hover:scale-105"
+            className="shrink-0 inline-flex items-center gap-2.5 bg-[#0c2b1e] hover:bg-[#12402d] text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition-transform hover:scale-105"
           >
-            <MessageCircle className="w-4 h-4 text-gray-950" />
+            <MessageCircle className="w-4 h-4 text-amber-300" />
             <span>Plan on WhatsApp</span>
           </a>
         </FadeIn>

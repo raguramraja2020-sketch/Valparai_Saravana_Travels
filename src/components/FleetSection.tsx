@@ -7,14 +7,14 @@ import { siteConfig, buildWhatsAppLink, getCarBookingWhatsAppMessage } from "@/c
 import { Users, CheckCircle, MessageCircle, ArrowRight, Phone, Info } from "lucide-react";
 import { FadeIn } from "@/components/MotionWrapper";
 
-type CategoryFilter = "All Cars" | "Hatchback" | "Sedan" | "SUV / MUV" | "Luxury" | "Traveller";
+type CategoryFilter = "All Cars" | "Hatchback" | "Sedan" | "SUV / MUV" | "Luxury Cars" | "Traveller";
 
 const filterOptions: CategoryFilter[] = [
   "All Cars",
   "Hatchback",
   "Sedan",
   "SUV / MUV",
-  "Luxury",
+  "Luxury Cars",
   "Traveller",
 ];
 
@@ -27,24 +27,24 @@ export function FleetSection() {
       : fleetVehicles.filter((car) => car.type === selectedCategory);
 
   return (
-    <section id="fleet" className="py-16 sm:py-24 bg-[#f8faf8] relative">
+    <section id="fleet" className="py-16 sm:py-24 bg-[#faf8f3] relative border-t border-[#ece4d3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <FadeIn className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-200">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-[#18593f] text-xs font-bold uppercase tracking-wider mb-3 border border-[#c5a059]/45 shadow-sm">
             <span>Our Vehicles</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0c2b1e] tracking-tight mb-4">
-            Chauffeur-Driven Cabs &amp; Group Vehicles
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
+            Vehicle Categories &amp; Fleet Options
           </h2>
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4">
-            Browse Hatchback, Sedan, SUV / MUV, Luxury, and Traveller categories. Enquire directly to confirm vehicle availability, seating, and quote.
+            Browse Hatchback, Sedan, SUV / MUV, Luxury Cars, and Traveller options. Contact Saravana Travels to confirm vehicle availability and seating.
           </p>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
-            <Info className="w-4 h-4 text-amber-600 shrink-0" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#faf5e8] border border-[#e3d2ab] text-gray-800 text-xs">
+            <Info className="w-4 h-4 text-[#b58d44] shrink-0" />
             <span>
-              Vehicle images shown are representative model photos for category reference. Confirm exact vehicle availability directly with the owner.
+              Vehicle images shown are representative model photos for category reference. Exact vehicle availability is confirmed directly on enquiry.
             </span>
           </div>
 
@@ -58,8 +58,8 @@ export function FleetSection() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                   selectedCategory === category
-                    ? "bg-[#0c2b1e] text-white shadow-md"
-                    : "bg-white text-gray-700 hover:bg-emerald-50 border border-emerald-100"
+                    ? "bg-emerald-700 text-white shadow-md"
+                    : "bg-white text-gray-800 hover:bg-emerald-50 border border-[#e3d9c3]"
                 }`}
               >
                 {category}
@@ -77,7 +77,7 @@ export function FleetSection() {
             return (
               <div
                 key={car.id}
-                className="bg-white rounded-3xl overflow-hidden border border-emerald-100 hover:border-emerald-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-3xl overflow-hidden border border-[#e7dfd0] hover:border-[#c5a059] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   {/* Real Bright-Colored Automotive Photograph */}

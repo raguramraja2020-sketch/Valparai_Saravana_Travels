@@ -68,11 +68,11 @@ export function ReviewsSection() {
             ))}
           </div>
         ) : (
-          <FadeIn className="max-w-2xl mx-auto bg-[#f7faf7] rounded-3xl border border-emerald-100 p-8 sm:p-10 text-center shadow-sm">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-4">
+          <FadeIn className="max-w-2xl mx-auto bg-[#faf8f3] rounded-3xl border border-[#e7dfd0] p-8 sm:p-10 text-center shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-[#faf5e8] border border-[#e3d2ab] text-emerald-700 flex items-center justify-center mx-auto mb-4">
               <MessageCircle className="w-6 h-6" />
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-[#0c2b1e] mb-2">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
               Share Your Trip Experience With Us
             </h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
@@ -84,9 +84,9 @@ export function ReviewsSection() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#0c2b1e] hover:bg-[#12402d] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md transition-colors"
+              className="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-amber-400" />
+              <MessageSquare className="w-4 h-4 text-amber-300" />
               <span>Send Feedback on WhatsApp ({siteConfig.phoneDisplay})</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>

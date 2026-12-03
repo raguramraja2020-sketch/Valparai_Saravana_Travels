@@ -28,7 +28,7 @@ export const fleetVehicles: Vehicle[] = [
     name: "Maruti Suzuki Dzire",
     subtitle: "Comfortable compact sedan with driver for local sightseeing, airport transfers, and outstation rides.",
     type: "Sedan",
-    image: "/images/car-dzire-white.jpg",
+    image: "/images/car-dzire-vxi.jpg",
     isRepresentativePhoto: true,
     features: [
       "Comfortable sedan seating & boot space",
@@ -115,7 +115,7 @@ export const fleetVehicles: Vehicle[] = [
     id: "luxury-sedan",
     name: "Premium & Luxury Cars",
     subtitle: "Executive and luxury car options arranged on prior enquiry for VIP guests, special occasions, and corporate travel.",
-    type: "Luxury",
+    type: "Luxury Cars",
     image: "/images/car-luxury-white.jpg",
     isRepresentativePhoto: true,
     features: [

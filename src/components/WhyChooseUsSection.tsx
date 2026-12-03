@@ -7,43 +7,43 @@ import { FadeIn } from "@/components/MotionWrapper";
 const reasons = [
   {
     icon: Clock,
-    title: "Customer Convenience",
+    title: "Easy Booking",
     description:
-      "Simple booking enquiry by phone or WhatsApp with flexible pickup locations and timing tailored to your travel plan.",
+      "Quick trip quotes by phone or WhatsApp with flexible pickup times anywhere in Tamil Nadu.",
   },
   {
     icon: ShieldCheck,
-    title: "Comfortable Journeys",
+    title: "Comfortable Cars",
     description:
-      "Well-kept, chauffeur-driven cabs so families, elders, and small or large groups can enjoy the hill drive at ease.",
+      "Clean, well-maintained vehicles suited for families, elders, and group journeys.",
   },
   {
     icon: HeartHandshake,
-    title: "Reliable Travel Service",
+    title: "Dependable Service",
     description:
-      "Dependable local and outstation cab support with clear trip details discussed upfront before your journey begins.",
+      "Punctual pickups and clear trip details shared upfront for local and intercity trips.",
   },
   {
     icon: PhoneCall,
-    title: "Friendly Customer Support",
+    title: "Direct Support",
     description:
-      "Speak directly with us on +91 94424 10020 or WhatsApp anytime for prompt help with routes, vehicles, and quotes.",
+      "Call or WhatsApp +91 94424 10020 anytime for prompt help with vehicles and routes.",
   },
 ];
 
 export function WhyChooseUsSection() {
   return (
-    <section id="why-choose-us" className="py-16 sm:py-24 bg-[#081e15] text-white relative overflow-hidden">
+    <section id="why-choose-us" className="py-16 sm:py-24 bg-[#f7f4ec] text-[#0c2b1e] relative overflow-hidden border-y border-[#e7dfd0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <FadeIn className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-900/70 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3 border border-amber-400/30">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-[#18593f] text-xs font-bold uppercase tracking-wider mb-3 border border-[#c5a059]/45 shadow-sm">
             <span>Why Choose Us</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
-            A Simple, Dependable Way To Travel in Valparai
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0c2b1e] tracking-tight mb-4">
+            A Simple, Dependable Way to Travel Across Tamil Nadu
           </h2>
-          <p className="text-sm sm:text-base text-emerald-100/80 leading-relaxed">
-            Every trip with SARAVANA TRAVELS is focused on your comfort, clear communication, and peace of mind.
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+            Safe, punctual cab travel with clear communication from pickup to drop.
           </p>
         </FadeIn>
 
@@ -54,13 +54,13 @@ export function WhyChooseUsSection() {
               <FadeIn
                 key={item.title}
                 delay={index * 0.06}
-                className="bg-[#0c2b1e] rounded-3xl p-6 border border-emerald-800/70 hover:border-amber-400/40 transition-colors"
+                className="bg-white rounded-3xl p-6 border border-[#e7dfd0] hover:border-[#c5a059] shadow-sm transition-colors"
               >
-                <div className="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-2xl bg-[#faf5e8] border border-[#e3d2ab] text-[#18593f] flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+                <h3 className="text-lg font-bold text-[#0c2b1e] mb-2">{item.title}</h3>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   {item.description}
                 </p>
               </FadeIn>

@@ -13,15 +13,15 @@ export function TravelTipsSection() {
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-[#f5f8f5] relative">
+    <section className="py-16 sm:py-24 bg-[#faf8f3] relative border-t border-[#ece4d3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-200">
-            <HelpCircle className="w-3.5 h-3.5 text-emerald-700" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-[#18593f] text-xs font-bold uppercase tracking-wider mb-3 border border-[#c5a059]/45 shadow-sm">
+            <HelpCircle className="w-3.5 h-3.5 text-[#b58d44]" />
             <span>Valparai Travel Information</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0c2b1e] tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
             Helpful Travel Tips &amp; Frequently Asked Questions
           </h2>
           <p className="text-sm sm:text-base text-gray-600 leading-relaxed">

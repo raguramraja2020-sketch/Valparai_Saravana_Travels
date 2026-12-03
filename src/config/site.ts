@@ -25,28 +25,27 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: "SARAVANA TRAVELS",
   shortName: "Saravana Travels",
-  tagline: "Valparai Cab Services, Car Rentals with Driver & Travel Services",
+  tagline: "Your Trusted Travel Partner Across Tamil Nadu",
   description:
-    "Reliable cab services, car rentals with driver, and travel assistance in Valparai. Contact Saravana Travels directly on +91 94424 10020 or WhatsApp for trip enquiries.",
-  siteUrl: "https://saravanatravelsvalparai.com",
+    "Explore Tamil Nadu with comfortable rides and reliable travel services from Saravana Travels. Taxi and cab services across Tamil Nadu, subject to confirmed service availability.",
+  siteUrl: "https://valparaisaravanatravels.vercel.app",
   phone: "+919442410020",
   phoneDisplay: "+91 94424 10020",
   whatsappNumber: "919442410020",
   whatsappDisplay: "+91 94424 10020",
-  location: "Valparai, Tamil Nadu, India",
+  location: "Valparai & Tamil Nadu, India",
   instagramHandle: "@saravana_travels_valparai",
   socials: {
     instagram: "https://www.instagram.com/saravana_travels_valparai/",
   },
   owner: {
-    // Update with the owner's actual name and photo path (e.g. "/images/owner.jpg") when provided
-    name: "",
-    role: "Owner & Proprietor · SARAVANA TRAVELS",
-    photo: "",
+    name: "SARAVANA.V",
+    role: "Founder & Professional Driver – Saravana Travels",
+    photo: "/images/owner-saravana-travels.jpg",
     intro:
-      "At SARAVANA TRAVELS, we focus on providing safe, comfortable, and punctual cab services with driver for visitors exploring Valparai and nearby routes.",
+      "SARAVANA.V is a passionate and dedicated driver who believes every journey should be safe, comfortable, and memorable. With a genuine love for driving and exploring new destinations, he is committed to providing friendly service, reliable travel, and a pleasant experience for every customer.",
     welcomeMessage:
-      "Whether you are planning a family holiday, sightseeing trip, or pickup and drop, feel free to call or message me directly on WhatsApp to plan your travel.",
+      "At Saravana Travels, customer satisfaction and comfortable journeys always come first.",
   },
 };
 
@@ -58,12 +57,8 @@ export function buildWhatsAppLink(message: string): string {
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function getPackageWhatsAppMessage(
-  packageName: string,
-  duration?: string,
-  carType?: string
-): string {
-  return `Hello Saravana Travels,\n\nI would like to enquire about the *${packageName}* (${duration || "Custom Duration"}).\n\nPreferred Vehicle: ${carType || "Any suitable"}\nTravel Date:\nNumber of Passengers:\nPickup Location:\n\nPlease share availability and details. Thank you!`;
+export function getPackageWhatsAppMessage(packageName: string): string {
+  return `Hello Saravana Travels! I am interested in the ${packageName} tour. Please share the details and pricing.`;
 }
 
 export function getCarBookingWhatsAppMessage(carName: string, seating: string): string {

@@ -10,24 +10,24 @@ export function AboutSection() {
   const pillars = [
     {
       title: "Customer Convenience",
-      desc: "Quick cab enquiry over phone or WhatsApp with flexible pickup points and timings.",
+      desc: "Quick cab enquiry over phone or WhatsApp with flexible pickup points.",
     },
     {
       title: "Comfortable Journeys",
-      desc: "Clean, chauffeur-driven vehicles well suited for families, elders, and group travel.",
+      desc: "Clean, chauffeur-driven vehicles suited for families and groups.",
     },
     {
-      title: "Reliable Travel Service",
-      desc: "Punctual pickups and clear trip details discussed upfront before you start.",
+      title: "All Over Tamil Nadu",
+      desc: "Local, outstation, airport transfer, and intercity cab support.",
     },
     {
-      title: "Friendly Customer Support",
-      desc: "Speak directly with us whenever you need help planning your Valparai travel.",
+      title: "Friendly Support",
+      desc: "Speak directly with us whenever you need help planning your travel.",
     },
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-24 bg-[#f8faf8] relative overflow-hidden">
+    <section id="about" className="py-16 sm:py-24 bg-[#faf8f3] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Column: Real Valparai Photograph */}
@@ -36,7 +36,7 @@ export function AboutSection() {
               <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] sm:aspect-[16/11]">
                 <Image
                   src="/images/valparai-tea-rows.webp"
-                  alt="Green tea plantations along the hills of Valparai"
+                  alt="Green tea plantations along the hills of Valparai, Tamil Nadu"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
@@ -44,21 +44,21 @@ export function AboutSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-white">
                   <p className="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-1">
-                    Valparai, Western Ghats
+                    Valparai &amp; All Over Tamil Nadu
                   </p>
                   <p className="text-sm sm:text-base font-bold">
-                    Peaceful Hill Journeys With SARAVANA TRAVELS
+                    Smooth Journeys With SARAVANA TRAVELS
                   </p>
                 </div>
               </div>
-              <div className="absolute -top-5 -left-5 w-28 h-28 bg-emerald-100 rounded-3xl -z-10" />
+              <div className="absolute -top-5 -left-5 w-28 h-28 bg-[#ede4ce] rounded-3xl -z-10" />
             </div>
           </FadeIn>
 
           {/* Right Column: Simple, Welcoming English */}
           <FadeIn delay={0.08} className="lg:col-span-6 flex flex-col justify-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-900 text-xs font-bold uppercase tracking-wider self-start mb-4 border border-emerald-200">
-              <Shield className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-[#18593f] text-xs font-bold uppercase tracking-wider self-start mb-4 border border-[#c5a059]/45">
+              <Shield className="w-3.5 h-3.5 text-[#b58d44]" />
               <span>About Us</span>
             </div>
 
@@ -67,21 +67,21 @@ export function AboutSection() {
             </h2>
 
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed mb-4">
-              At <strong>SARAVANA TRAVELS</strong>, we offer cab services, car rentals with driver, and travel assistance for guests visiting Valparai and surrounding routes. Our goal is to make your trip simple, smooth, and stress-free from the moment you enquire.
+              At <strong>SARAVANA TRAVELS</strong>, we provide cab services, car rentals with driver, and travel support across Valparai and <strong>all over Tamil Nadu</strong>.
             </p>
 
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
-              Whether you are traveling with family, planning sightseeing around Valparai, or need a pickup and drop cab, we focus on attentive service and a pleasant travel experience.
+              From local rides and family sightseeing to airport transfers and intercity trips, our focus is punctual service and comfortable travel.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               {pillars.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm"
+                  className="bg-white p-4 rounded-2xl border border-[#e7dfd0] shadow-sm"
                 >
                   <div className="flex items-center gap-2 mb-1.5">
-                    <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle className="w-4 h-4 text-[#18593f] shrink-0" />
                     <h3 className="text-xs sm:text-sm font-bold text-[#0c2b1e]">{item.title}</h3>
                   </div>
                   <p className="text-xs text-gray-600 leading-relaxed pl-6">{item.desc}</p>

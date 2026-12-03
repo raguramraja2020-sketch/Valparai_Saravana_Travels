@@ -88,17 +88,17 @@ export function ContactSection() {
           {/* Left Column: Direct Contact Details */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-200">
-                <MessageCircle className="w-3.5 h-3.5 text-emerald-700" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#faf8f3] text-[#18593f] text-xs font-bold uppercase tracking-wider mb-4 border border-[#c5a059]/45">
+                <MessageCircle className="w-3.5 h-3.5 text-[#b58d44]" />
                 <span>Contact &amp; Enquiry</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0c2b1e] tracking-tight mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight mb-4">
                 Book or Enquire With SARAVANA TRAVELS
               </h2>
 
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-8">
-                Contact us directly by phone or WhatsApp, or fill out the enquiry form to send your trip details in one tap.
+                Contact us directly via Call Now or WhatsApp Now, or complete the travel enquiry form below.
               </p>
 
               {/* Contact Channels */}
@@ -106,23 +106,23 @@ export function ContactSection() {
                 {/* Call Now */}
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#0c2b1e] text-white border border-emerald-800 hover:bg-[#12402d] transition-colors group"
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-[#faf6ec] hover:bg-[#f2ead6] text-gray-900 border border-[#c5a059]/50 transition-colors group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-gray-900 text-amber-300 flex items-center justify-center shrink-0">
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#9a732a]">
                       Call Now
                     </p>
-                    <p className="text-lg font-extrabold text-white">
+                    <p className="text-lg font-extrabold text-gray-900">
                       {siteConfig.phoneDisplay}
                     </p>
-                    <p className="text-xs text-emerald-200/85">Tap to open your phone dialer</p>
+                    <p className="text-xs text-gray-600">Tap to open your phone dialer</p>
                   </div>
                 </a>
 
-                {/* WhatsApp */}
+                {/* WhatsApp Now */}
                 <a
                   href={buildWhatsAppLink("Hello Saravana Travels, I would like to enquire about booking a cab.")}
                   target="_blank"
@@ -134,12 +134,12 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                      WhatsApp Enquiry
+                      WhatsApp Now
                     </p>
-                    <p className="text-base font-bold text-[#0c2b1e]">
+                    <p className="text-base font-bold text-gray-900">
                       {siteConfig.whatsappDisplay}
                     </p>
-                    <p className="text-xs text-emerald-700">Message directly for quotes &amp; availability</p>
+                    <p className="text-xs text-emerald-800">Message directly for quotes &amp; availability</p>
                   </div>
                 </a>
 
@@ -157,7 +157,7 @@ export function ContactSection() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-pink-700">
                       Instagram
                     </p>
-                    <p className="text-base font-bold text-[#0c2b1e]">
+                    <p className="text-base font-bold text-gray-900">
                       {siteConfig.instagramHandle}
                     </p>
                     <p className="text-xs text-pink-700">Follow our updates &amp; travel photos</p>
@@ -166,11 +166,11 @@ export function ContactSection() {
               </div>
 
               {/* Location Info */}
-              <div className="p-4 rounded-2xl bg-[#f7faf7] border border-emerald-100">
+              <div className="p-4 rounded-2xl bg-[#faf8f3] border border-[#e7dfd0]">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="text-sm font-bold text-[#0c2b1e] mb-0.5">Service Location</h3>
+                    <h3 className="text-sm font-bold text-gray-900 mb-0.5">Service Coverage</h3>
                     <p className="text-xs text-gray-600 leading-relaxed">{siteConfig.location}</p>
                   </div>
                 </div>
@@ -180,9 +180,9 @@ export function ContactSection() {
 
           {/* Right Column: Validated Travel Enquiry Form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#f9fbf9] p-6 sm:p-8 rounded-3xl border border-emerald-100 shadow-lg">
+            <div className="bg-[#faf8f3] p-6 sm:p-8 rounded-3xl border border-[#e7dfd0] shadow-lg">
               <div className="mb-6">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0c2b1e] mb-1">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">
                   Travel Enquiry Form
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600">
