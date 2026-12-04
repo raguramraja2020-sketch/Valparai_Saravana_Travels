@@ -18,18 +18,20 @@ export function Footer() {
                 </div>
               </div>
               <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-lg font-black tracking-wider text-white">SARAVANA</span>
-                  <span className="text-sm font-semibold tracking-widest text-amber-400">TRAVELS</span>
+                  <span className="text-sm font-semibold tracking-widest text-amber-400">
+                    TRAVELS VALPARAI
+                  </span>
                 </div>
-                <span className="text-[10px] uppercase tracking-wider text-gray-400 -mt-0.5">
-                  Tamil Nadu Taxi Services
+                <span className="text-[10px] uppercase tracking-wider text-gray-400 mt-0.5">
+                  Valparai Cab Services &amp; Travel
                 </span>
               </div>
             </Link>
 
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm mb-5">
-              Comfortable rides and reliable travel services across Tamil Nadu and Valparai, subject to confirmed service availability.
+              Your trusted travel partner in Valparai for comfortable journeys, sightseeing and outstation trips, with services available to selected destinations across Tamil Nadu.
             </p>
 
             <div className="p-3.5 rounded-2xl bg-gray-800/70 border border-gray-700/80 max-w-sm">
@@ -146,8 +148,8 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>© 2026 SARAVANA TRAVELS · Founder: {siteConfig.owner.name}</p>
-          <p className="text-[11px]">Tamil Nadu Taxi Services &amp; Valparai Car Rentals</p>
+          <p>© 2026 SARAVANA TRAVELS VALPARAI · Founder: {siteConfig.owner.name}</p>
+          <p className="text-[11px]">Valparai Cab Services &amp; Outstation Travel</p>
         </div>
       </div>
     </footer>

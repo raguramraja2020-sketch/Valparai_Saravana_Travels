@@ -61,7 +61,7 @@ export function Navbar() {
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5 font-medium text-gray-700">
               <Mountain className="w-3.5 h-3.5 text-[#b58d44]" />
-              <span>Taxi &amp; Cab Services Across Tamil Nadu · Valparai</span>
+              <span>SARAVANA TRAVELS VALPARAI · Cab Services &amp; Outstation Travel</span>
             </span>
           </div>
 
@@ -115,17 +115,20 @@ export function Navbar() {
                   <Compass className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
                 </div>
               </div>
-              <div className="flex flex-col min-w-0">
-                <div className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
-                  <span className="text-[13px] min-[360px]:text-sm sm:text-lg font-black tracking-normal sm:tracking-wider text-gray-900">
-                    SARAVANA
+              <div className="flex flex-col min-w-0 leading-tight">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 whitespace-nowrap">
+                  <span className="text-[12px] min-[360px]:text-xs sm:text-base xl:text-lg font-black tracking-normal sm:tracking-wide text-gray-900">
+                    SARAVANA <span className="sm:hidden font-bold text-[#b58d44]">TRAVELS</span>
                   </span>
-                  <span className="text-[10px] min-[360px]:text-[11px] sm:text-sm font-bold tracking-wide sm:tracking-widest text-[#b58d44]">
-                    TRAVELS
+                  <span className="hidden sm:inline text-sm font-bold tracking-wide text-[#b58d44]">
+                    TRAVELS VALPARAI
+                  </span>
+                  <span className="sm:hidden text-[9px] font-bold tracking-[0.2em] text-gray-600 uppercase">
+                    VALPARAI
                   </span>
                 </div>
-                <span className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold -mt-0.5 hidden sm:block">
-                  Tamil Nadu Cabs &amp; Travels
+                <span className="text-[9.5px] uppercase tracking-wider text-gray-500 font-semibold hidden sm:block">
+                  Valparai Cabs &amp; Sightseeing
                 </span>
               </div>
             </Link>
@@ -163,14 +166,11 @@ export function Navbar() {
               </a>
 
               <a
-                href={buildWhatsAppLink("Hello Saravana Travels, I would like to enquire about booking a cab.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 sm:gap-2 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white text-[11px] min-[360px]:text-xs sm:text-sm font-bold px-2.5 min-[360px]:px-3 py-1.5 lg:px-4 xl:px-5 sm:py-2 rounded-full shadow-md transition-all whitespace-nowrap"
+                href="#contact"
+                className="flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white text-[10.5px] min-[360px]:text-xs sm:text-sm font-bold px-2.5 min-[360px]:px-3 py-1.5 lg:px-3.5 xl:px-5 sm:py-2 rounded-full shadow-md transition-all whitespace-nowrap"
               >
-                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                <span className="hidden sm:inline">WhatsApp</span>
-                <span className="sm:hidden">Enquire</span>
+                <span className="hidden sm:inline">Plan Your Trip</span>
+                <span className="sm:hidden">Book Now</span>
               </a>
 
               {/* Mobile Menu Toggle */}

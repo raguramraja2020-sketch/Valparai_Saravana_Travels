@@ -2,19 +2,20 @@
 
 import React, { useState } from "react";
 import { siteConfig, buildWhatsAppLink, getCustomEnquiryWhatsAppMessage } from "@/config/site";
+import { fleetVehicles } from "@/data/fleet";
 import { MapPin, Calendar, Car, ArrowRight, Sparkles, MessageCircle } from "lucide-react";
 
 export function TripPlannerBar() {
   const [tripType, setTripType] = useState("Local Cab Service");
   const [pickup, setPickup] = useState("Coimbatore Airport / Station");
-  const [car, setCar] = useState("Maruti Suzuki Dzire (Sedan)");
+  const [car, setCar] = useState("Toyota Etios (Sedan)");
   const [date, setDate] = useState("");
 
   const waLink = buildWhatsAppLink(
     getCustomEnquiryWhatsAppMessage({
       tripType,
       pickup,
-      drop: "Anywhere in Tamil Nadu",
+      drop: "Valparai",
       date: date || "To be decided",
       car,
     })
@@ -34,7 +35,7 @@ export function TripPlannerBar() {
                 Quick Trip Enquiry
               </h2>
               <p className="text-xs text-gray-600">
-                Choose your trip details for an instant WhatsApp quote anywhere in Tamil Nadu
+                Select your trip details for an instant WhatsApp enquiry
               </p>
             </div>
           </div>
@@ -135,20 +136,16 @@ export function TripPlannerBar() {
               suppressHydrationWarning
               value={car}
               onChange={(e) => setCar(e.target.value)}
-              className="bg-transparent text-xs sm:text-sm text-[#0c2b1e] font-medium focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs sm:text-sm text-[#0c2b1e] font-medium focus:outline-none cursor-pointer w-full"
             >
-              <option value="Maruti Suzuki Dzire (Sedan)" className="bg-white text-[#0c2b1e]">
-                Dzire Sedan (4 Seater)
-              </option>
-              <option value="Toyota Innova (SUV / MUV)" className="bg-white text-[#0c2b1e]">
-                Toyota Innova (6-7 Seater)
-              </option>
-              <option value="Toyota Innova Crysta (MPV)" className="bg-white text-[#0c2b1e]">
-                Innova Crysta (6-7 Seater)
-              </option>
-              <option value="Force Tempo Traveller" className="bg-white text-[#0c2b1e]">
-                Tempo Traveller (Group)
-              </option>
+              {fleetVehicles.map((vehicle) => {
+                const label = `${vehicle.name} (${vehicle.type})`;
+                return (
+                  <option key={vehicle.id} value={label} className="bg-white text-[#0c2b1e]">
+                    {label}
+                  </option>
+                );
+              })}
             </select>
           </div>
 

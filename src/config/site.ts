@@ -23,24 +23,24 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "SARAVANA TRAVELS",
-  shortName: "Saravana Travels",
-  tagline: "Your Trusted Travel Partner Across Tamil Nadu",
+  name: "SARAVANA TRAVELS VALPARAI",
+  shortName: "Saravana Travels Valparai",
+  tagline: "Explore More. Travel Comfortably.",
   description:
-    "Explore Tamil Nadu with comfortable rides and reliable travel services from Saravana Travels. Taxi and cab services across Tamil Nadu, subject to confirmed service availability.",
+    "Your trusted travel partner in Valparai for comfortable journeys, sightseeing and outstation trips. Travel services are also available to selected destinations across Tamil Nadu.",
   siteUrl: "https://valparaisaravanatravels.vercel.app",
   phone: "+919442410020",
   phoneDisplay: "+91 94424 10020",
   whatsappNumber: "919442410020",
   whatsappDisplay: "+91 94424 10020",
-  location: "Valparai & Tamil Nadu, India",
+  location: "Valparai, Tamil Nadu, India",
   instagramHandle: "@saravana_travels_valparai",
   socials: {
     instagram: "https://www.instagram.com/saravana_travels_valparai/",
   },
   owner: {
     name: "SARAVANA.V",
-    role: "Founder & Professional Driver – Saravana Travels",
+    role: "Founder & Professional Driver – Saravana Travels Valparai",
     photo: "/images/owner-saravana-travels.jpg",
     intro:
       "SARAVANA.V is a passionate and dedicated driver who believes every journey should be safe, comfortable, and memorable. With a genuine love for driving and exploring new destinations, he is committed to providing friendly service, reliable travel, and a pleasant experience for every customer.",

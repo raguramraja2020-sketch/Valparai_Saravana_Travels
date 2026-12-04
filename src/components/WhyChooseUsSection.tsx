@@ -9,7 +9,7 @@ const reasons = [
     icon: Clock,
     title: "Easy Booking",
     description:
-      "Quick trip quotes by phone or WhatsApp with flexible pickup times anywhere in Tamil Nadu.",
+      "Quick trip quotes by phone or WhatsApp with flexible pickup times from Valparai and nearby hubs.",
   },
   {
     icon: ShieldCheck,

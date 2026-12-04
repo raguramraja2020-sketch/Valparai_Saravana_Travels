@@ -24,18 +24,18 @@ export const fleetVehicles: Vehicle[] = [
 
   // SEDAN
   {
-    id: "sedan-dzire",
-    name: "Maruti Suzuki Dzire",
-    subtitle: "Comfortable compact sedan with driver for local sightseeing, airport transfers, and outstation rides.",
+    id: "sedan-etios",
+    name: "Toyota Etios",
+    subtitle: "Comfortable, spacious sedan with driver for local sightseeing, airport transfers, and outstation rides.",
     type: "Sedan",
-    image: "/images/car-dzire-vxi.jpg",
-    isRepresentativePhoto: true,
+    image: "/images/car-toyota-etios.jpg",
+    isRepresentativePhoto: false,
     features: [
-      "Comfortable sedan seating & boot space",
+      "Comfortable sedan seating & luggage space",
       "Ideal for sightseeing & transfers",
       "Confirm seating & availability on WhatsApp",
     ],
-    recommendedFor: "Couples & small families",
+    recommendedFor: "Couples & families",
   },
   {
     id: "sedan-amaze",
@@ -50,20 +50,6 @@ export const fleetVehicles: Vehicle[] = [
       "Confirm seating & availability on WhatsApp",
     ],
     recommendedFor: "Families & business travelers",
-  },
-  {
-    id: "sedan-aura",
-    name: "Hyundai Aura",
-    subtitle: "Modern, comfortable sedan choice for point-to-point cab rides and Valparai sightseeing enquiries.",
-    type: "Sedan",
-    image: "/images/car-aura-white.png",
-    isRepresentativePhoto: true,
-    features: [
-      "Comfortable ride quality",
-      "Chauffeur-driven cab enquiry",
-      "Confirm seating & availability on WhatsApp",
-    ],
-    recommendedFor: "Couples & small families",
   },
 
   // SUV / MUV
@@ -108,6 +94,34 @@ export const fleetVehicles: Vehicle[] = [
       "Confirm seating & availability on WhatsApp",
     ],
     recommendedFor: "Families seeking extra comfort",
+  },
+  {
+    id: "suv-tavera",
+    name: "Toyota Tavera",
+    subtitle: "Dependable multi-utility vehicle built for family sightseeing tours and outstation road trips.",
+    type: "SUV / MUV",
+    image: "/images/car-tavera-silver.jpg",
+    isRepresentativePhoto: true,
+    features: [
+      "Spacious cabin for group rides",
+      "Reliable hill & highway travel",
+      "Confirm seating & availability on WhatsApp",
+    ],
+    recommendedFor: "Families & group travel",
+  },
+  {
+    id: "suv-omni",
+    name: "Maruti Suzuki Omni",
+    subtitle: "Practical compact van suited for local point-to-point pickups and budget-friendly family transfers.",
+    type: "SUV / MUV",
+    image: "/images/car-omni-white.jpg",
+    isRepresentativePhoto: true,
+    features: [
+      "Easy sliding-door access",
+      "Convenient for local transfers",
+      "Confirm seating & availability on WhatsApp",
+    ],
+    recommendedFor: "Local rides & small groups",
   },
 
   // LUXURY

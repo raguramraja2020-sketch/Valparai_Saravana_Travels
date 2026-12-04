@@ -25,17 +25,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Saravana Travels | Tamil Nadu Taxi Services & Valparai Cab Booking",
-    template: "%s | Saravana Travels",
+    default: "Saravana Travels Valparai | Valparai Cab Services & Outstation Travel",
+    template: "%s | Saravana Travels Valparai",
   },
   description:
-    "Saravana Travels offers reliable Tamil Nadu taxi services, Valparai cab services, Tamil Nadu cab booking, and Valparai car rentals with driver. Call or WhatsApp +91 94424 10020.",
+    "Saravana Travels Valparai — your trusted travel partner in Valparai for comfortable journeys, sightseeing and outstation trips. Travel services available to selected destinations across Tamil Nadu. Call or WhatsApp +91 94424 10020.",
   keywords: [
-    "Saravana Travels",
-    "Tamil Nadu Taxi Services",
+    "Saravana Travels Valparai",
     "Valparai Cab Services",
-    "Tamil Nadu Cab Booking",
     "Valparai Car Rentals",
+    "Valparai Sightseeing Taxi",
+    "Outstation Cab Valparai",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -55,28 +55,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Saravana Travels | Tamil Nadu Taxi Services & Valparai Cab Booking",
+    title: "Saravana Travels Valparai | Comfortable Journeys & Sightseeing",
     description:
-      "Explore Tamil Nadu with comfortable rides and reliable travel services from Saravana Travels. Contact +91 94424 10020 or WhatsApp.",
+      "Your trusted travel partner in Valparai for comfortable journeys, sightseeing and outstation trips. Contact +91 94424 10020 or WhatsApp.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.shortName,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/images/valparai-misty-hills.webp",
+        url: "/images/valparai-clouds-tea.webp",
         width: 1200,
         height: 800,
-        alt: "Saravana Travels - Valparai & Tamil Nadu Taxi Services",
+        alt: "Saravana Travels Valparai Cab Services",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saravana Travels | Tamil Nadu Taxi Services & Valparai Cab Booking",
+    title: "Saravana Travels Valparai | Comfortable Journeys & Sightseeing",
     description:
-      "Explore Tamil Nadu with comfortable rides and reliable travel services from Saravana Travels. Call +91 94424 10020.",
-    images: ["/images/valparai-misty-hills.webp"],
+      "Your trusted travel partner in Valparai for comfortable journeys, sightseeing and outstation trips. Call +91 94424 10020.",
+    images: ["/images/valparai-clouds-tea.webp"],
   },
   other: {
     "geo.region": "IN-TN",
