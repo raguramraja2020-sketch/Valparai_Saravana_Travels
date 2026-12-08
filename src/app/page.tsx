@@ -1,5 +1,6 @@
 import React from "react";
 import { MotionProvider } from "@/components/MotionWrapper";
+import { NavigationHistoryProvider } from "@/context/NavigationHistoryContext";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TripPlannerBar } from "@/components/TripPlannerBar";
@@ -19,27 +20,29 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 export default function HomePage() {
   return (
     <MotionProvider>
-      <div className="min-h-screen flex flex-col bg-white text-gray-900 selection:bg-emerald-900 selection:text-white">
-        <Navbar />
+      <NavigationHistoryProvider>
+        <div className="min-h-screen flex flex-col bg-white text-gray-900 selection:bg-emerald-900 selection:text-white">
+          <Navbar />
 
-        <main className="flex-1">
-          <Hero />
-          <TripPlannerBar />
-          <ServicesSection />
-          <FleetSection />
-          <WhyChooseUsSection />
-          <PackagesSection />
-          <DestinationsSection />
-          <AboutSection />
-          <OwnerProfileSection />
-          <ReviewsSection />
-          <TravelTipsSection />
-          <ContactSection />
-        </main>
+          <main className="flex-1">
+            <Hero />
+            <TripPlannerBar />
+            <ServicesSection />
+            <FleetSection />
+            <WhyChooseUsSection />
+            <PackagesSection />
+            <DestinationsSection />
+            <AboutSection />
+            <OwnerProfileSection />
+            <ReviewsSection />
+            <TravelTipsSection />
+            <ContactSection />
+          </main>
 
-        <Footer />
-        <FloatingWhatsApp />
-      </div>
+          <Footer />
+          <FloatingWhatsApp />
+        </div>
+      </NavigationHistoryProvider>
     </MotionProvider>
   );
 }

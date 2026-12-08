@@ -1,9 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { siteConfig, buildWhatsAppLink, getCustomEnquiryWhatsAppMessage } from "@/config/site";
 import { Phone, MessageCircle, MapPin, Send, Info, AlertCircle } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
+
+const CONTACT_FORM_STORAGE_KEY = "saravana_travels_contact_form_v1";
+
+const DEFAULT_FORM_DATA = {
+  name: "",
+  phone: "",
+  pickup: "",
+  destination: "",
+  date: "",
+  passengers: "",
+  notes: "",
+};
 
 interface FormErrors {
   name?: string;
@@ -15,18 +27,48 @@ interface FormErrors {
 }
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    pickup: "",
-    destination: "",
-    date: "",
-    passengers: "",
-    notes: "",
-  });
+  const [formData, setFormData] = useState(DEFAULT_FORM_DATA);
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [whatsappOpened, setWhatsappOpened] = useState(false);
+
+  // Restore saved draft across browser Back navigation, refreshes, and external WhatsApp switches
+  useEffect(() => {
+    const restoreDraft = () => {
+      try {
+        const raw = sessionStorage.getItem(CONTACT_FORM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<typeof DEFAULT_FORM_DATA>;
+          setFormData((prev) => ({
+            ...DEFAULT_FORM_DATA,
+            ...prev,
+            ...parsed,
+          }));
+        }
+      } catch {
+        // Ignore invalid storage data
+      }
+    };
+
+    restoreDraft();
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) restoreDraft();
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
+  const updateField = (patch: Partial<typeof DEFAULT_FORM_DATA>) => {
+    setFormData((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        sessionStorage.setItem(CONTACT_FORM_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -208,7 +250,7 @@ export function ContactSection() {
                       placeholder="Enter your full name"
                       value={formData.name}
                       onChange={(e) => {
-                        setFormData({ ...formData, name: e.target.value });
+                        updateField({ name: e.target.value });
                         if (errors.name) setErrors({ ...errors, name: undefined });
                       }}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none"
@@ -237,7 +279,7 @@ export function ContactSection() {
                       placeholder="10-digit mobile number"
                       value={formData.phone}
                       onChange={(e) => {
-                        setFormData({ ...formData, phone: e.target.value });
+                        updateField({ phone: e.target.value });
                         if (errors.phone) setErrors({ ...errors, phone: undefined });
                       }}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none"
@@ -268,7 +310,7 @@ export function ContactSection() {
                       placeholder="e.g. Coimbatore Airport / Pollachi"
                       value={formData.pickup}
                       onChange={(e) => {
-                        setFormData({ ...formData, pickup: e.target.value });
+                        updateField({ pickup: e.target.value });
                         if (errors.pickup) setErrors({ ...errors, pickup: undefined });
                       }}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none"
@@ -297,7 +339,7 @@ export function ContactSection() {
                       placeholder="e.g. Valparai Sightseeing / Resort"
                       value={formData.destination}
                       onChange={(e) => {
-                        setFormData({ ...formData, destination: e.target.value });
+                        updateField({ destination: e.target.value });
                         if (errors.destination) setErrors({ ...errors, destination: undefined });
                       }}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none"
@@ -327,7 +369,7 @@ export function ContactSection() {
                       required
                       value={formData.date}
                       onChange={(e) => {
-                        setFormData({ ...formData, date: e.target.value });
+                        updateField({ date: e.target.value });
                         if (errors.date) setErrors({ ...errors, date: undefined });
                       }}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none cursor-pointer"
@@ -358,7 +400,7 @@ export function ContactSection() {
                       placeholder="e.g. 4"
                       value={formData.passengers}
                       onChange={(e) => {
-                        setFormData({ ...formData, passengers: e.target.value });
+                        updateField({ passengers: e.target.value });
                         if (errors.passengers) setErrors({ ...errors, passengers: undefined });
                       }}
                       className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none"
@@ -386,7 +428,7 @@ export function ContactSection() {
                     rows={3}
                     placeholder="e.g. Preferred vehicle type, return date, pickup time, or sightseeing stops..."
                     value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    onChange={(e) => updateField({ notes: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-white border border-gray-200 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 text-sm text-gray-900 outline-none resize-none"
                   />
                 </div>

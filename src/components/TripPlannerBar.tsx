@@ -1,15 +1,55 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { siteConfig, buildWhatsAppLink, getCustomEnquiryWhatsAppMessage } from "@/config/site";
 import { fleetVehicles } from "@/data/fleet";
 import { MapPin, Calendar, Car, ArrowRight, Sparkles, MessageCircle } from "lucide-react";
 
+const PLANNER_STORAGE_KEY = "saravana_travels_trip_planner_v1";
+
+const DEFAULT_PLANNER = {
+  tripType: "Local Cab Service",
+  pickup: "Coimbatore Airport / Station",
+  car: "Toyota Etios (Sedan)",
+  date: "",
+};
+
 export function TripPlannerBar() {
-  const [tripType, setTripType] = useState("Local Cab Service");
-  const [pickup, setPickup] = useState("Coimbatore Airport / Station");
-  const [car, setCar] = useState("Toyota Etios (Sedan)");
-  const [date, setDate] = useState("");
+  const [planner, setPlanner] = useState(DEFAULT_PLANNER);
+
+  useEffect(() => {
+    const restorePlanner = () => {
+      try {
+        const raw = sessionStorage.getItem(PLANNER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<typeof DEFAULT_PLANNER>;
+          setPlanner((prev) => ({ ...DEFAULT_PLANNER, ...prev, ...parsed }));
+        }
+      } catch {
+        // Ignore invalid storage
+      }
+    };
+    restorePlanner();
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) restorePlanner();
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
+  const updatePlanner = (patch: Partial<typeof DEFAULT_PLANNER>) => {
+    setPlanner((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        sessionStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const { tripType, pickup, car, date } = planner;
 
   const waLink = buildWhatsAppLink(
     getCustomEnquiryWhatsAppMessage({
@@ -64,7 +104,7 @@ export function TripPlannerBar() {
               id="planner-trip-type"
               suppressHydrationWarning
               value={tripType}
-              onChange={(e) => setTripType(e.target.value)}
+              onChange={(e) => updatePlanner({ tripType: e.target.value })}
               className="bg-transparent text-xs sm:text-sm text-[#0c2b1e] font-medium focus:outline-none cursor-pointer"
             >
               <option value="Local Cab Service" className="bg-white text-[#0c2b1e]">
@@ -101,7 +141,7 @@ export function TripPlannerBar() {
               id="planner-pickup"
               suppressHydrationWarning
               value={pickup}
-              onChange={(e) => setPickup(e.target.value)}
+              onChange={(e) => updatePlanner({ pickup: e.target.value })}
               className="bg-transparent text-xs sm:text-sm text-[#0c2b1e] font-medium focus:outline-none cursor-pointer"
             >
               <option value="Coimbatore Airport / Station" className="bg-white text-[#0c2b1e]">
@@ -135,7 +175,7 @@ export function TripPlannerBar() {
               id="planner-vehicle"
               suppressHydrationWarning
               value={car}
-              onChange={(e) => setCar(e.target.value)}
+              onChange={(e) => updatePlanner({ car: e.target.value })}
               className="bg-transparent text-xs sm:text-sm text-[#0c2b1e] font-medium focus:outline-none cursor-pointer w-full"
             >
               {fleetVehicles.map((vehicle) => {
@@ -163,7 +203,7 @@ export function TripPlannerBar() {
               suppressHydrationWarning
               type="date"
               value={date}
-              onChange={(e) => setDate(e.target.value)}
+              onChange={(e) => updatePlanner({ date: e.target.value })}
               className="bg-transparent text-xs sm:text-sm text-[#0c2b1e] font-medium focus:outline-none cursor-pointer"
             />
           </div>

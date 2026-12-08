@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { fleetVehicles } from "@/data/fleet";
 import { siteConfig, buildWhatsAppLink, getCarBookingWhatsAppMessage } from "@/config/site";
+import { useNavigationHistory } from "@/context/NavigationHistoryContext";
 import { Users, CheckCircle, MessageCircle, ArrowRight, Phone, Info } from "lucide-react";
 import { FadeIn } from "@/components/MotionWrapper";
 
@@ -19,7 +20,10 @@ const filterOptions: CategoryFilter[] = [
 ];
 
 export function FleetSection() {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All Cars");
+  const { fleetFilter, setFleetFilter } = useNavigationHistory();
+  const selectedCategory = filterOptions.includes(fleetFilter as CategoryFilter)
+    ? (fleetFilter as CategoryFilter)
+    : "All Cars";
 
   const filteredVehicles =
     selectedCategory === "All Cars"
@@ -55,7 +59,7 @@ export function FleetSection() {
                 key={category}
                 type="button"
                 suppressHydrationWarning
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setFleetFilter(category)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                   selectedCategory === category
                     ? "bg-emerald-700 text-white shadow-md"

@@ -1,19 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { faqsData } from "@/data/faqs";
 import { buildWhatsAppLink } from "@/config/site";
+import { useNavigationHistory } from "@/context/NavigationHistoryContext";
 import { HelpCircle, ChevronDown, ChevronUp, ShieldCheck, Clock, SunMedium, MessageCircle } from "lucide-react";
 
 export function TravelTipsSection() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
-
-  const toggleFaq = (idx: number) => {
-    setOpenIdx(openIdx === idx ? null : idx);
-  };
+  const { faqIdx: openIdx, toggleFaq } = useNavigationHistory();
 
   return (
-    <section className="py-16 sm:py-24 bg-[#faf8f3] relative border-t border-[#ece4d3]">
+    <section id="faqs" className="py-16 sm:py-24 bg-[#faf8f3] relative border-t border-[#ece4d3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">

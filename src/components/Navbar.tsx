@@ -3,13 +3,14 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { siteConfig, buildWhatsAppLink } from "@/config/site";
+import { useNavigationHistory } from "@/context/NavigationHistoryContext";
 import { Phone, MessageCircle, Menu, X, Compass, Mountain } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const { activeSection, mobileMenuOpen, toggleMobileMenu, setPassiveSection } =
+    useNavigationHistory();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,8 +21,11 @@ export function Navbar() {
         "services",
         "fleet",
         "packages",
+        "destinations",
         "about",
         "owner",
+        "reviews",
+        "faqs",
         "contact",
       ];
       const scrollPosition = window.scrollY + 130;
@@ -32,7 +36,7 @@ export function Navbar() {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
+            setPassiveSection(section);
             break;
           }
         }
@@ -41,7 +45,7 @@ export function Navbar() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [setPassiveSection]);
 
   const navLinks = [
     { label: "Home", href: "#home", id: "home" },
@@ -177,7 +181,7 @@ export function Navbar() {
               <button
                 type="button"
                 suppressHydrationWarning
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                onClick={toggleMobileMenu}
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
                 className="lg:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#faf8f3] text-gray-800 hover:bg-emerald-50 border border-[#e7dfd0] shrink-0"
@@ -197,7 +201,6 @@ export function Navbar() {
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-800 hover:text-emerald-800 hover:bg-[#faf8f3] transition-colors"
                   >
                     <span>{link.label}</span>

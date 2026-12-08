@@ -1,15 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { tourPackages } from "@/data/packages";
 import { buildWhatsAppLink, getPackageWhatsAppMessage } from "@/config/site";
+import { useNavigationHistory } from "@/context/NavigationHistoryContext";
 import { MapPin, MessageCircle, ArrowRight, Sparkles, Info } from "lucide-react";
 
 type RegionFilter = "all" | "valparai" | "hills" | "kerala";
 
 export function PackagesSection() {
-  const [filter, setFilter] = useState<RegionFilter>("all");
+  const { packageFilter, setPackageFilter } = useNavigationHistory();
+  const filter: RegionFilter =
+    packageFilter === "valparai" || packageFilter === "hills" || packageFilter === "kerala"
+      ? packageFilter
+      : "all";
 
   const filteredPackages =
     filter === "all"
@@ -53,7 +58,7 @@ export function PackagesSection() {
                 key={tab.id}
                 type="button"
                 suppressHydrationWarning
-                onClick={() => setFilter(tab.id as RegionFilter)}
+                onClick={() => setPackageFilter(tab.id as RegionFilter)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                   filter === tab.id
                     ? "bg-emerald-700 text-white shadow-md"
