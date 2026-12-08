@@ -42,7 +42,7 @@ export const fleetVehicles: Vehicle[] = [
     name: "Honda Amaze",
     subtitle: "Smooth and refined sedan option for relaxed outstation trips, station pickups, and hill travel.",
     type: "Sedan",
-    image: "/images/car-amaze-white.jpg",
+    image: "/images/car-amaze-pearl.jpg",
     isRepresentativePhoto: true,
     features: [
       "Spacious rear cabin comfort",
@@ -100,7 +100,7 @@ export const fleetVehicles: Vehicle[] = [
     name: "Toyota Tavera",
     subtitle: "Dependable multi-utility vehicle built for family sightseeing tours and outstation road trips.",
     type: "SUV / MUV",
-    image: "/images/car-tavera-silver.jpg",
+    image: "/images/car-tavera-hills.jpg",
     isRepresentativePhoto: true,
     features: [
       "Spacious cabin for group rides",
@@ -114,7 +114,7 @@ export const fleetVehicles: Vehicle[] = [
     name: "Maruti Suzuki Omni",
     subtitle: "Practical compact van suited for local point-to-point pickups and budget-friendly family transfers.",
     type: "SUV / MUV",
-    image: "/images/car-omni-white.jpg",
+    image: "/images/car-omni-hills.jpg",
     isRepresentativePhoto: true,
     features: [
       "Easy sliding-door access",

@@ -1,12 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import { siteConfig, buildWhatsAppLink } from "@/config/site";
-import { Compass, Phone, MessageCircle, MapPin, Shield } from "lucide-react";
+import { Compass, Phone, MessageCircle, MapPin, Shield, ArrowUpRight } from "lucide-react";
 import { InstagramIcon } from "@/components/icons/InstagramIcon";
 
 export function Footer() {
   return (
-    <footer className="bg-[#181d1a] text-gray-300 pt-16 pb-24 md:pb-12 border-t border-gray-800">
+    <footer className="bg-[#181d1a] text-gray-300 pt-16 pb-24 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
           {/* Brand Column */}
@@ -147,9 +147,41 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>© 2026 SARAVANA TRAVELS VALPARAI · Founder: {siteConfig.owner.name}</p>
-          <p className="text-[11px]">Valparai Cab Services &amp; Outstation Travel</p>
+        <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-gray-400">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p>© 2026 SARAVANA TRAVELS VALPARAI · Founder: {siteConfig.owner.name}</p>
+            <span className="hidden sm:inline text-gray-600">•</span>
+            <p className="text-[11px] text-gray-400">Valparai Cab Services &amp; Outstation Travel</p>
+          </div>
+
+          <a
+            href={`https://wa.me/918667654134?text=${encodeURIComponent(
+              "Hello! I visited the Saravana Travels Valparai website and would like to connect with you."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Connect on WhatsApp 8667654134"
+            className="group inline-flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-[#10211a] hover:bg-[#142c22] border border-emerald-700/50 hover:border-emerald-500/70 shadow-lg transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
+            </span>
+
+            <span className="flex flex-col text-left leading-tight">
+              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-gray-400">
+                Website Support · WhatsApp
+              </span>
+              <span className="text-xs font-extrabold tracking-wider text-white group-hover:text-emerald-300 transition-colors flex items-center gap-1.5 mt-0.5">
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>+91 86676 54134</span>
+              </span>
+            </span>
+
+            <span className="w-7 h-7 rounded-xl bg-white/5 group-hover:bg-emerald-500/20 border border-white/10 flex items-center justify-center text-gray-300 group-hover:text-emerald-300 transition-colors">
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </a>
         </div>
       </div>
     </footer>
